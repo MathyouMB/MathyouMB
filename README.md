@@ -1,4 +1,4 @@
-<a href="https://matthewmacraebovell.com/"><img src="assets/hero.svg" alt="Matthew MacRae-Bovell — Software Engineer, Writer, Speaker, Researcher, Community Builder, Game Designer, Adventurer" width="100%"></a>
+<a href="https://matthewmacraebovell.com/"><img src="assets/hero.svg" alt="Matthew MacRae-Bovell — Building things, sharing ideas, and exploring what's next." width="100%"></a>
 
 <p align="center"><a href="https://matthewmacraebovell.com/engineering/"><img src="assets/btn-engineering.svg" alt="Engineering"></a>&nbsp;<a href="https://matthewmacraebovell.com/research/"><img src="assets/btn-research.svg" alt="Research"></a>&nbsp;<a href="https://matthewmacraebovell.com/blog/"><img src="assets/btn-blog.svg" alt="Blog"></a>&nbsp;<a href="https://matthewmacraebovell.com/presentations/"><img src="assets/btn-talks.svg" alt="Talks"></a>&nbsp;<a href="https://matthewmacraebovell.com/games/"><img src="assets/btn-games.svg" alt="Games"></a></p>
 

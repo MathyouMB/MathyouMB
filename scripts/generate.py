@@ -41,15 +41,6 @@ PIECES = [
     "M0 0H1V1H0Z",  # square
 ]
 
-ROLES = [
-    "Software Engineer",
-    "Writer",
-    "Speaker",
-    "Researcher",
-    "Community Builder",
-    "Game Designer",
-    "Adventurer",
-]
 
 TAGLINE = "Building things, sharing ideas, and exploring what's next."
 
@@ -71,7 +62,7 @@ BUTTONS = [
 
 def all_text():
     parts = ["Matthew MacRae-Bovell", "OTTAWA, CANADA", "→", TAGLINE]
-    parts += ROLES + [b[1] for b in BUTTONS]
+    parts += [b[1] for b in BUTTONS]
     return "".join(parts)
 
 
@@ -194,24 +185,14 @@ def hero():
         f'<g transform="translate({x0} 48) scale({logo_h / 80:.4f})">{logo_inner}</g>'
     )
 
-    n = len(ROLES)
-    step = 2.6
-    period = step * n
-    show = step / period * 100
-    roles = "".join(
-        f'<text class="s role" style="animation-delay:{i * step:.1f}s">{esc(r)}</text>'
-        for i, r in enumerate(ROLES)
-    )
 
     css = f"""{font_css()}
 .t{{transform-origin:0 0}}
 {tile_css()}
-@keyframes role{{0%{{opacity:0;transform:translateY(10px)}}{show * 0.18:.2f}%,{show * 0.82:.2f}%{{opacity:1;transform:none}}{show:.2f}%,100%{{opacity:0;transform:translateY(-8px)}}}}
-.role{{font-size:34px;font-weight:450;letter-spacing:-1.2px;fill:{ACCENT};opacity:0;animation:role {period:.1f}s ease-in-out infinite backwards}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.role:first-child{{opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 """
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Matthew MacRae-Bovell — {esc(', '.join(ROLES))}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Matthew MacRae-Bovell — {esc(TAGLINE)}">
 <title>Matthew MacRae-Bovell</title>
 <style>{css}</style>
 <defs><clipPath id="clip"><rect width="{W}" height="{H}" rx="24"/></clipPath></defs>
@@ -219,11 +200,10 @@ def hero():
 <rect width="{W}" height="{H}" fill="{BG}"/>
 {logo_svg}
 <g transform="translate({x0} 0)">
-<text class="m" y="168" font-size="14" letter-spacing="0.9" fill="{MUTED}">🇨🇦 OTTAWA, CANADA</text>
-<text class="s" y="250" font-size="82" font-weight="450" letter-spacing="-4.5" fill="{INK}">Matthew</text>
-<text class="s" y="332" font-size="82" font-weight="450" letter-spacing="-4.5" fill="{INK}">MacRae-Bovell</text>
-<g transform="translate(3 392)">{roles}</g>
-<text class="s" x="2" y="442" font-size="20" letter-spacing="-0.3" fill="{MUTED}">{esc(TAGLINE)}</text>
+<text class="m" y="178" font-size="14" letter-spacing="0.9" fill="{MUTED}">🇨🇦 OTTAWA, CANADA</text>
+<text class="s" y="260" font-size="82" font-weight="450" letter-spacing="-4.5" fill="{INK}">Matthew</text>
+<text class="s" y="342" font-size="82" font-weight="450" letter-spacing="-4.5" fill="{INK}">MacRae-Bovell</text>
+<text class="s" x="2" y="396" font-size="20" letter-spacing="-0.3" fill="{MUTED}">{esc(TAGLINE)}</text>
 </g>
 <g transform="translate({gx} {gy})">{''.join(tiles)}</g>
 </g>
