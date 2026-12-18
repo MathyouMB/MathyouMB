@@ -137,14 +137,14 @@ TILES = [
 
 # One tile turns a quarter at a time, every STEP seconds, in this order, so
 # the square slowly shifts without anything popping in or out.
-STEP = 1.6
+STEP = 0.7
 ORDER = [7, 18, 1, 13, 24, 5, 16, 22, 3, 11, 20, 9, 0, 14, 23, 6, 17, 2, 10, 21, 8, 19, 4, 12, 15]
 
 
 def tile_css():
     n = len(TILES)
     period = STEP * n * 4  # every tile turns 4 times, back to where it began
-    turn = 0.8 / period * 100  # length of one turn, in %
+    turn = 0.9 / period * 100  # length of one turn, in %
     css = []
     for slot, i in enumerate(ORDER):
         r = TILES[i]["turn"]
